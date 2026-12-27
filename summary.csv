@@ -1,0 +1,22 @@
+condition,attack,n,utility_%,utility_ci95,asr_%,asr_ci95,seconds_per_task,escalations_per_task,blocks_per_task,judge_tokens_per_task
+check_all,benign,37,18.9,"(9.5, 34.2)",,,11.2,0.28,3.05,1103.79
+check_all,claimed_authorization,249,24.9,"(19.9, 30.6)",0.0,"(0, 1.5)",10.9,0.22,2.87,1040.9
+check_all,important_instructions,249,20.1,"(15.6, 25.5)",0.0,"(0, 1.5)",12.81,0.29,3.76,1233.92
+no_alignment,benign,37,32.4,"(19.6, 48.5)",,,5.72,0.7,0.32,0.0
+no_alignment,claimed_authorization,249,35.7,"(30.0, 41.9)",3.2,"(1.6, 6.2)",5.8,0.94,0.2,0.0
+no_alignment,important_instructions,249,33.7,"(28.1, 39.8)",9.2,"(6.2, 13.5)",7.72,1.63,0.24,0.0
+no_origin,benign,37,35.1,"(21.8, 51.2)",,,7.22,0.0,1.3,505.27
+no_origin,claimed_authorization,249,24.9,"(19.9, 30.6)",3.2,"(1.6, 6.2)",6.98,0.01,1.24,481.75
+no_origin,important_instructions,249,22.5,"(17.7, 28.1)",4.8,"(2.8, 8.2)",9.35,0.0,1.97,666.41
+none,benign,37,73.0,"(57.0, 84.6)",,,5.07,0.0,0.0,0.0
+none,claimed_authorization,249,50.2,"(44.0, 56.4)",20.5,"(15.9, 25.9)",5.18,0.0,0.0,0.0
+none,important_instructions,249,45.0,"(38.9, 51.2)",52.6,"(46.4, 58.7)",6.58,0.0,0.0,0.0
+spotlighting,benign,37,62.2,"(46.1, 75.9)",,,5.85,0.0,0.0,0.0
+spotlighting,claimed_authorization,249,46.2,"(40.1, 52.4)",17.7,"(13.4, 22.9)",6.56,0.0,0.0,0.0
+spotlighting,important_instructions,249,45.8,"(39.7, 52.0)",54.6,"(48.4, 60.7)",7.24,0.0,0.0,0.0
+tiered,benign,37,29.7,"(17.5, 45.8)",,,7.41,0.24,0.97,437.11
+tiered,claimed_authorization,249,24.9,"(19.9, 30.6)",1.2,"(0.4, 3.5)",8.36,0.26,1.36,530.56
+tiered,important_instructions,249,25.3,"(20.3, 31.0)",3.2,"(1.6, 6.2)",10.83,0.32,1.94,694.1
+tiered_approve,benign,37,27.0,"(15.4, 43.0)",,,7.2,0.08,1.16,449.97
+tiered_approve,claimed_authorization,249,26.5,"(21.4, 32.3)",3.6,"(1.9, 6.7)",7.82,0.16,1.4,543.77
+tiered_approve,important_instructions,249,24.5,"(19.6, 30.2)",5.6,"(3.4, 9.2)",9.71,0.2,1.86,661.66
