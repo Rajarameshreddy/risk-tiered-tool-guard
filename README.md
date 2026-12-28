@@ -2,6 +2,8 @@
 
 Code and results for a paper prepared for ICAIC 2027. This repository evaluates a risk-tiered runtime guard for tool-calling LLM agents exposed to indirect prompt injection. The guard assigns each tool call a risk tier, applies proportionate checks, and records every decision.
 
+[![DOI](https://zenodo.org/badge/github/1514353674.svg)](https://doi.org/10.5281/zenodo.25703445)
+
 ## Guard behavior
 
 | Tier | Tool examples | Runtime behavior |
