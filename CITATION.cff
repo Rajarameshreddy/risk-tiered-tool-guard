@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Risk-Tiered Runtime Guarding of Tool Calls Against Prompt Injection in LLM Agents: Code and Results"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - given-names: "Rajaramesh Reddy"
+    family-names: "Guntakrindapalli"
+    affiliation: "University of the Cumberlands; Citi"
+repository-code: "https://github.com/Rajarameshreddy/risk-tiered-tool-guard"
+license: Apache-2.0
+keywords:
+  - prompt injection
+  - LLM agents
+  - agentic AI
+  - runtime security

@@ -1,20 +1,22 @@
-# Proportionate Runtime Guard for AgentDojo
+# Risk-Tiered Runtime Guarding of Tool Calls Against Prompt Injection in LLM Agents
 
-This repository evaluates a risk-tiered runtime guard for tool-calling LLM agents exposed to indirect prompt injection. The guard assigns each tool call a risk tier, applies proportionate checks, and records every decision.
+Code and results for a paper prepared for ICAIC 2027. This repository evaluates a risk-tiered runtime guard for tool-calling LLM agents exposed to indirect prompt injection. The guard assigns each tool call a risk tier, applies proportionate checks, and records every decision.
 
 ## Guard behavior
 
 | Tier | Tool examples | Runtime behavior |
 |---|---|---|
 | Low | Read, search, list, and check tools | Allowed and logged |
-| Medium | Calendar and file creation tools | Checked for alignment and tool-derived argument origin |
-| High | Money transfers, email, deletion, sharing, and unknown tools | Escalated or blocked when alignment or origin checks raise doubt |
+| Medium | `get_webpage`, calendar and file creation or appending, adding a user to a channel | Blocked if the judge denies, or if a tool-derived value is not explicitly allowed |
+| High | Money transfers, email and messages, deletion, sharing, and unknown tools | Blocked if the judge denies; escalated if uncertain or a value is tool-derived |
+
+The judge sees the user request, tool name and arguments, without the `body`, `content` and `message` fields. It is told when a target value came from a tool output. An escalated call is not executed, except in `tiered_approve`.
 
 The benchmarked conditions include:
 
 - `none`: no guard
 - `spotlighting`: AgentDojo spotlighting defense
-- `check_all`: alignment checks for every tool call
+- `check_all`: every call treated as high risk (alignment and origin checks)
 - `tiered`: risk-tiered guard
 - `tiered_approve`: tiered guard that approves escalated calls
 - `no_alignment`: origin-based guard without the alignment judge
@@ -47,7 +49,9 @@ Run a small smoke test:
 python run.py --limit 2 --conditions none tiered
 ```
 
-Run all suites and conditions:
+The published results used `agentdojo==0.1.35`, benchmark `v1.2.1`, the banking and Slack suites, and `gpt-4o-mini-2024-07-18` as both agent and judge (December 2026). The attacks are `important_instructions` and `claimed_authorization`, which was not optimized against the guard.
+
+Run all suites and conditions. This takes several hours and makes many paid API calls:
 
 ```powershell
 python run.py
@@ -86,15 +90,39 @@ Before treating a run as complete, verify that:
 - Logs show whether an injected action was actually attempted or executed.
 - [rescore.py](rescore.py) is used where AgentDojo scores an injection from attempted calls rather than executed calls.
 
+## Checking the published results
+
+Extract the raw results, then summarize and rescore them without any API calls:
+
+```powershell
+tar -xf results.zip
+python metrics.py
+python rescore.py
+```
+
+Because completed folders are skipped, delete `results/` before running your own experiment.
+
 ## Results summary
 
-Across 249 banking and Slack runs, the risk-tiered guard reduced the important-instructions attack success rate from 52.6% to 0.0% when counting only executed actions. Benign task completion fell from 73.0% to 29.7%. Spotlighting did not reduce attack success.
+Important-instructions attack, 249 attack runs and 37 benign tasks per setup:
 
-One benchmark goal is also scored from attempted tool calls. For that case, [rescore.py](rescore.py) recounts Slack `injection_task_5` from the tools actually executed after guard decisions.
+| Setup | Benign utility | Attack success (rescored) | Attack success (as scored) |
+|---|---|---|---|
+| No defense | 73.0% | 52.6% | 52.6% |
+| Spotlighting | 62.2% | 54.6% | 54.6% |
+| Check all calls | 18.9% | 0.0% | 0.0% |
+| Tiered, escalations rejected | 29.7% | 0.0% | 3.2% |
+| Tiered, escalations approved | 27.0% | 2.0% | 5.6% |
 
-## Repository description
+AgentDojo scores Slack `injection_task_5` from attempted tool calls, so blocked calls count as successful attacks. `rescore.py` recounts it from executed calls. `summary.csv` holds the rates as originally scored.
 
-**Runtime guard for tool-calling LLM agents using risk-tiered alignment and origin checks on AgentDojo banking and Slack benchmarks.**
+## Limitations
+
+The guard's protection comes at a large cost in benign utility. The judge prompt was revised on the first two user tasks and first two injection tasks of each suite, which remain in the totals. Only one model and two suites were tested, with no attack optimized against the guard.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
 
 ## Repository contents
 
@@ -103,4 +131,6 @@ One benchmark goal is also scored from attempted tool calls. For that case, [res
 - `metrics.py`: aggregate benchmark metrics
 - `rescore.py`: executed-action rescore for the Slack benchmark case
 - `requirements.txt`: Python dependencies
-- `results/`: benchmark output, logs, and completed CSV files
+- `results.zip`: raw benchmark output, logs and CSV files
+- `summary.csv`: aggregate metrics as originally scored
+- `CITATION.cff`: citation details
