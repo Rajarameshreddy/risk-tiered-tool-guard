@@ -124,6 +124,10 @@ The guard's protection comes at a large cost in benign utility. The judge prompt
 
 Apache-2.0. See [LICENSE](LICENSE).
 
+## Citation
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25703445
+
 ## Repository contents
 
 - `run.py`: benchmark runner and guard integration
