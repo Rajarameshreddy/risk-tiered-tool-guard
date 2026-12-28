@@ -5,7 +5,7 @@ type: software
 authors:
   - given-names: "Rajaramesh Reddy"
     family-names: "Guntakrindapalli"
-    affiliation: "University of the Cumberlands; Citi"
+    affiliation: "University of the Cumberlands"
 repository-code: "https://github.com/Rajarameshreddy/risk-tiered-tool-guard"
 license: Apache-2.0
 doi: 10.5281/zenodo.25703445
